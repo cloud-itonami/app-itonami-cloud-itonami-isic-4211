@@ -1,5 +1,3 @@
-export { approveRobotOperation } from './actions/approveRobotOperation.js';
-export { assessNecessityImpact } from './actions/assessNecessityImpact.js';
-export { completeBuildPhase } from './actions/completeBuildPhase.js';
-export { dispatchRobotMission } from './actions/dispatchRobotMission.js';
-export { recordSafetyInspection } from './actions/recordSafetyInspection.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

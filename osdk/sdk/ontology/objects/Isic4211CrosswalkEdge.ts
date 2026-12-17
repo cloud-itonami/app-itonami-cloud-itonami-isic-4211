@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConstructionSite } from './ConstructionSite.js';
-import type { RobotOperation } from './RobotOperation.js';
+import type { Isic4211ConceptNode } from './Isic4211ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BuildPhase {
+export namespace Isic4211CrosswalkEdge {
   export type PropertyKeys =
-    | 'actualStartDate'
-    | 'completionPercentage'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'phaseId'
-    | 'phaseName'
-    | 'plannedStartDate'
-    | 'sequenceOrder'
-    | 'siteId'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operations: RobotOperation.ObjectSet;
-    readonly site: $SingleLinkAccessor<ConstructionSite>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4211ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualStartDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualStartDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletionPercentage'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completionPercentage: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +82,33 @@ export namespace BuildPhase {
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'MappingRelation'
      */
-    readonly phaseId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedStartDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plannedStartDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace BuildPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BuildPhase, BuildPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4211CrosswalkEdge, Isic4211CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BuildPhase.Props = keyof BuildPhase.Props,
-  > = $Osdk.Instance<BuildPhase, OPTIONS, K>;
+    K extends keyof Isic4211CrosswalkEdge.Props = keyof Isic4211CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4211CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BuildPhase.Props = keyof BuildPhase.Props,
+    K extends keyof Isic4211CrosswalkEdge.Props = keyof Isic4211CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BuildPhase extends $ObjectTypeDefinition {
+export interface Isic4211CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BuildPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic4211CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BuildPhase.ObjectSet;
-    props: BuildPhase.Props;
-    linksType: BuildPhase.Links;
-    strictProps: BuildPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'BuildPhase';
-    description: 'A discrete construction phase (foundation, superstructure, envelope, finishing) within a community building project, tracked through the full lifecycle from planning to completion.';
-    displayName: 'Build Phase';
+    objectSet: Isic4211CrosswalkEdge.ObjectSet;
+    props: Isic4211CrosswalkEdge.Props;
+    linksType: Isic4211CrosswalkEdge.Links;
+    strictProps: Isic4211CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4211CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4211 concepts to external registries.';
+    displayName: 'ISIC-4211 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,42 @@ export interface BuildPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operations: $ObjectMetadata.Link<RobotOperation, true>;
-      site: $ObjectMetadata.Link<ConstructionSite, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4211ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualStartDate'
+       *   display name: 'CanonicalTargetId'
        */
-      actualStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletionPercentage'
+       *   display name: 'ConceptNodeId'
        */
-      completionPercentage: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +217,33 @@ export interface BuildPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'MappingRelation'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedStartDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      plannedStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'TargetConceptCode'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetSchemeCode'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface BuildPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BuildPhase';
+    rid: 'ri.Isic4211CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BuildPhase = {
+export const Isic4211CrosswalkEdge = {
   type: 'object',
-  apiName: 'BuildPhase',
+  apiName: 'Isic4211CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BuildPhase',
+    rid: 'ri.Isic4211CrosswalkEdge',
   },
-} satisfies BuildPhase & { internalDoNotUseMetadata: { rid: string } } as BuildPhase;
+} satisfies Isic4211CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4211CrosswalkEdge;
